@@ -88,7 +88,7 @@ namespace ProjectWindowHistory
             _projectWindow.rootVisualElement.Add(_redoButton);
         }
 
-        private void Undo()
+        internal void Undo()
         {
             _isOneColumnViewMode = ProjectWindowReflectionUtility.IsOneColumnViewMode(_projectWindow);
             if (_isOneColumnViewMode)
@@ -103,7 +103,7 @@ namespace ProjectWindowHistory
             }
         }
 
-        private void Redo()
+        internal void Redo()
         {
             _isOneColumnViewMode = ProjectWindowReflectionUtility.IsOneColumnViewMode(_projectWindow);
             if (_isOneColumnViewMode)
@@ -268,7 +268,7 @@ namespace ProjectWindowHistory
             }
 
             menu.AddSeparator("");
-            menu.AddItem(new GUIContent("UndoRedo履歴を全削除"), false, () =>
+            menu.AddItem(new GUIContent(L10n.Tr("Clear history", ProjectWindowHistoryLocalization.Group)), false, () =>
             {
                 _history.Clear();
                 RefreshButtons();

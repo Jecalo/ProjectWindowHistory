@@ -75,5 +75,27 @@ namespace ProjectWindowHistory
             // Viewの更新処理を呼ぶ
             _historyViews[projectWindow].OnUpdate();
         }
+
+        public static void UndoLastProjectWindow()
+        {
+            EditorWindow lastProjectWindow = ProjectWindowReflectionUtility.GetLastProjectWindow();
+            if (lastProjectWindow == null) { return; }
+
+            if (_historyViews.TryGetValue(lastProjectWindow, out var historyView))
+            {
+                historyView.Undo();
+            }
+        }
+
+        public static void RedoLastProjectWindow()
+        {
+            EditorWindow lastProjectWindow = ProjectWindowReflectionUtility.GetLastProjectWindow();
+            if (lastProjectWindow == null) { return; }
+
+            if (_historyViews.TryGetValue(lastProjectWindow, out var historyView))
+            {
+                historyView.Redo();
+            }
+        }
     }
 }
